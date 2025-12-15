@@ -80,3 +80,41 @@ To deploy the application on Kubernetes using Pods and Services, follow these st
    ```bash
    kubectl get all
    ```
+
+### Kubernetes Deployment using Deployments
+To deploy the application on Kubernetes using Deployments and Services, follow these steps:
+1. Change to the `ms-deployments` directory:
+   ```bash
+   cd ms-deployments
+   ```
+2. Apply the Kubernetes manifests:
+   ```bash
+    kubectl apply -f .
+    ```
+3. Check the status of the Deployments and Services:
+    ```bash
+      kubectl get deployments
+      kubectl get services
+      kubectl get rs
+      kubectl get pods
+      kubectl get all
+      kubectl get node -o wide
+   ```
+4. Access the voting application at `http://localhost:31000` and the results at `http://localhost:31001`.
+5. Scale the voting deployment to 3 replicas:
+   ```bash
+   kubectl scale deployment vote --replicas=3
+   ```
+6. Verify the scaling operation:
+   ```bash
+   kubectl get deployments
+   kubectl get pods
+   ```
+7. To delete the deployed resources, run:
+   ```bash
+   kubectl delete -f .
+   ```
+8. Check that all resources have been deleted:
+   ```bash
+   kubectl get all
+   ```
