@@ -1,0 +1,31 @@
+version: '3'
+services:
+  # Voting app send the votes to redis
+  redis:
+    image: redis:alpine
+  # Voting results are stored
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+  # UI built in Python for user to cast vote and it send the vote to redis
+  vote:
+    image: dockersamples/examplevotingapp_vote
+    ports:
+      - "5000:80"
+    depends_on:
+      - redis
+  # Read the voting results from redis and move it to db
+  worker:
+    image: dockersamples/examplevotingapp_worker
+    depends_on:
+      - db
+      - redis
+  # UI built in NodeJS to view the voting results in db
+  result:
+    image: dockersamples/examplevotingapp_result
+    ports:
+      - "5001:80"
+    depends_on:
+      - db
